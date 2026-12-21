@@ -18,13 +18,14 @@ Repozytorium stanowi uzupełnienie pracy inżynierskiej zrealizowanej na Wydzial
 - Pakiet zewnętrzny chwytaka: `robotiq_description` z oficjalnego repozytorium [PickNikRobotics/ros2_robotiq_gripper](https://github.com/PickNikRobotics/ros2_robotiq_gripper) (nie jest kopiowany bezpośrednio do tego repozytorium, aby zachować rozdział autorstwa i licencji).
 
 ## Budowanie przestrzeni roboczej
+```bash
 mkdir -p ~/ros2_ws/src
 cd ~/ros2_ws/src
 
-## Zależność zewnętrzna (chwytak Robotiq 2F-85)
+# Zależność zewnętrzna (chwytak Robotiq 2F-85)
 git clone [https://github.com/PickNikRobotics/ros2_robotiq_gripper.git](https://github.com/PickNikRobotics/ros2_robotiq_gripper.git)
 
-## Pakiety z niniejszego repozytorium
+# Pakiety z niniejszego repozytorium
 git clone [https://github.com/kula4680/kuka_kr6_digital_twin.git](https://github.com/kula4680/kuka_kr6_digital_twin.git) temp_repo
 cp -r temp_repo/kuka_kr6_description temp_repo/kuka_kr6_moveit_config temp_repo/kuka_kr6_algorithm .
 rm -rf temp_repo
@@ -33,17 +34,25 @@ cd ~/ros2_ws
 colcon build
 source install/setup.bash
 
-## Uruchamianie
-1. Wstępna wizualizacja modelu w RViz2:
-ros2 launch kuka_kr6_description display.launch.py
+Uruchamianie
 
-2. Pełna symulacja w Gazebo Harmonic z MoveIt 2:
-ros2 launch kuka_kr6_moveit_config demo_gazebo.launch.py
+    Wstępna wizualizacja modelu w RViz2:
+    Bash
 
-3. Scenariusz Pick and Place / testy badawcze:
-ros2 launch kuka_kr6_algorithm pick_and_place.launch.py
+    ros2 launch kuka_kr6_description display.launch.py
 
-## Uwagi techniczne
-Po zmianach w plikach Xacro/YAML należy przebudować przestrzeń roboczą (colcon build) i unikać pozostawiania zagnieżdżonych katalogów build/ lub install/ wewnątrz src/.
+    Pełna symulacja w Gazebo Harmonic z MoveIt 2:
+    Bash
 
-Eksperyment z dynamiczną przeszkodą wykorzystuje programowo wywoływane dodanie obiektu do Gazebo oraz publikację na /collision_object w MoveIt 2 (bez czujników wizyjnych w pętli).
+    ros2 launch kuka_kr6_moveit_config demo_gazebo.launch.py
+
+    Scenariusz Pick and Place / testy badawcze:
+    Bash
+
+    ros2 launch kuka_kr6_algorithm pick_and_place.launch.py
+
+Uwagi techniczne
+
+    Po zmianach w plikach Xacro/YAML należy przebudować przestrzeń roboczą (colcon build) i unikać pozostawiania zagnieżdżonych katalogów build/ lub install/ wewnątrz src/.
+
+    Eksperyment z dynamiczną przeszkodą wykorzystuje programowo wywoływane dodanie obiektu do Gazebo oraz publikację na /collision_object w MoveIt 2 (bez czujników wizyjnych w pętli).
