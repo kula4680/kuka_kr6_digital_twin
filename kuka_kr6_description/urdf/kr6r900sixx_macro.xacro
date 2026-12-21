@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro">
+  <xacro:include filename="$(find kuka_kr6_description)/urdf/common_constants.xacro"/>
+  <xacro:include filename="$(find kuka_kr6_description)/urdf/common_materials.xacro"/>
+  
+
+  <xacro:macro name="kuka_kr6r900sixx" params="prefix">
+
+
+    <link name="${prefix}base_link">
+    
+      <inertial>
+        <origin xyz="-0.04448 -0.00005 0.11009" rpy="0 0 0"/>
+        <mass value="17.200"/>
+        <inertia ixx="0.10915" ixy="-0.00016" ixz="-0.00185"
+                 iyy="0.17569" iyz="-0.00003"
+                 izz="0.15523"/>
+      </inertial>
+
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/visual/base_link.dae" />
+        </geometry>
+        <xacro:material_kuka_pedestal />
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/collision/base_link.stl" />
+        </geometry>
+      </collision>
+
+    </link>
+    
+    
+    <link name="${prefix}link_1">
+      <inertial>
+        <origin xyz="0.00797 0.00202 -0.067" rpy="0 0 0"/>
+        <mass value="10.272"/>
+        <inertia ixx="0.12475" ixy="0.00002" ixz="-0.00868"
+                 iyy="0.08198" iyz="-0.00084"
+                 izz="0.09211"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/visual/link_1.dae" />
+        </geometry>
+        <xacro:material_kuka_orange />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/collision/link_1.stl" />
+        </geometry>
+      </collision>
+    </link>
+    
+    
+    <link name="${prefix}link_2">
+      <inertial>
+        <origin xyz="0.20349 -0.00398 0.00697" rpy="0 0 0"/>
+        <mass value="14.921"/>
+        <inertia ixx="0.06996" ixy="0.00273" ixz="-0.00212"
+                 iyy="0.47040" iyz="-0.00010"
+                 izz="0.49820"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/visual/link_2.dae"/>
+        </geometry>
+        <xacro:material_kuka_orange />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/collision/link_2.stl" />
+        </geometry>
+      </collision>
+    </link>
+    
+    
+    <link name="${prefix}link_3">
+      <inertial>
+        <origin xyz="0.01607 0.00002 0.01048" rpy="0 0 0"/>
+        <mass value="4.705"/>
+        <inertia ixx="0.01339" ixy="0.0" ixz="-0.00230"
+                 iyy="0.01823" iyz="0.0"
+                 izz="0.01611"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/visual/link_3.dae" />
+        </geometry>
+        <xacro:material_kuka_orange />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/collision/link_3.stl" />
+        </geometry>
+      </collision>
+    </link>
+    
+    
+    <link name="${prefix}link_4">
+      <inertial>
+        <origin xyz="0.25458 -0.00007 0.00030" rpy="0 0 0"/>
+        <mass value="4.898"/>
+        <inertia ixx="0.00896" ixy="0.00006" ixz="-0.00122"
+                 iyy="0.03743" iyz="0.00035"
+                 izz="0.03884"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/visual/link_4.dae" />
+        </geometry>
+        <xacro:material_kuka_orange />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/collision/link_4.stl" />
+        </geometry>
+      </collision>
+    </link>
+    
+    
+    <link name="${prefix}link_5">
+      <inertial>
+        <origin xyz="0.01579 0.00191 -0.00003" rpy="0 0 0"/>
+        <mass value="0.724"/>
+        <inertia ixx="0.00052" ixy="0.00003" ixz="0.0"
+                 iyy="0.00087" iyz="0.0"
+                 izz="0.00092"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/visual/link_5.dae" />
+        </geometry>
+        <xacro:material_kuka_orange />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/collision/link_5.stl" />
+        </geometry>
+      </collision>
+    </link>
+    
+    
+    <link name="${prefix}link_6">
+      <inertial>
+        <origin xyz="-0.00752 0.0 0.00004" rpy="0 0 0"/>
+        <mass value="0.023"/>
+        <inertia ixx="0.000005" ixy="0.0" ixz="0.0"
+                 iyy="0.000003" iyz="0.0"
+                 izz="0.000003"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/visual/link_6.dae" />
+        </geometry>
+        <xacro:material_kuka_pedestal />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find kuka_kr6_description)/meshes/collision/link_6.stl" />
+        </geometry>
+      </collision>
+    </link>
+    <!-- Following REP199, this frame shall be use to attach EEF or other equipment -->
+    <link name="${prefix}flange" />
+
+    <joint name="${prefix}joint_a1" type="revolute">
+      <origin xyz="0 0 0.400" rpy="0 0 0"/>
+      <parent link="${prefix}base_link"/>
+      <child link="${prefix}link_1"/>
+      <axis xyz="0 0 -1"/>
+      <limit effort="300.0" lower="${-radians(170)}" upper="${radians(170)}" velocity="${radians(360)}"/>
+    </joint>
+    
+    <joint name="${prefix}joint_a2" type="revolute">
+      <origin xyz="0.025 0 0" rpy="0 0 0"/>
+      <parent link="${prefix}link_1"/>
+      <child link="${prefix}link_2"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="300.0" lower="${-radians(190)}" upper="${radians(45)}" velocity="${radians(300)}"/>
+    </joint>
+    
+    <joint name="${prefix}joint_a3" type="revolute">
+      <origin xyz="0.455 0 0" rpy="0 0 0"/>
+      <parent link="${prefix}link_2"/>
+      <child link="${prefix}link_3"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="300.0" lower="${-radians(120)}" upper="${radians(156)}" velocity="${radians(360)}"/>
+    </joint>
+    
+    <joint name="${prefix}joint_a4" type="revolute">
+      <origin xyz="0 0 0.035" rpy="0 0 0"/>
+      <parent link="${prefix}link_3"/>
+      <child link="${prefix}link_4"/>
+      <axis xyz="-1 0 0"/>
+      <limit effort="300.0" lower="${-radians(185)}" upper="${radians(185)}" velocity="${radians(381)}"/>
+    </joint>
+    
+    <joint name="${prefix}joint_a5" type="revolute">
+      <origin xyz="0.420 0 0" rpy="0 0 0"/>
+      <parent link="${prefix}link_4"/>
+      <child link="${prefix}link_5"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="300.0" lower="${-radians(120)}" upper="${radians(120)}" velocity="${radians(388)}"/>
+    </joint>
+    
+    <joint name="${prefix}joint_a6" type="revolute">
+      <origin xyz="0.080 0 0" rpy="0 0 0"/>
+      <parent link="${prefix}link_5"/>
+      <child link="${prefix}link_6"/>
+      <axis xyz="-1 0 0"/>
+      <limit effort="300.0" lower="${-radians(350)}" upper="${radians(350)}" velocity="${radians(615)}"/>
+    </joint>
+    
+    <joint name="${prefix}joint_a6-flange" type="fixed">
+      <parent link="${prefix}link_6"/>
+      <child link="${prefix}flange"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <!-- ROS base_link to KUKA $ROBROOT coordinate system transform -->
+    <link name="${prefix}base" />
+    <joint name="${prefix}base_link-base" type="fixed">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <parent link="${prefix}base_link"/>
+      <child link="${prefix}base"/>
+    </joint>
+
+    <!-- This frame corresponds to the $TOOL coordinate system in KUKA KRC controllers -->
+    <link name="${prefix}tool0" />
+    <joint name="${prefix}flange-tool0" type="fixed">
+      <parent link="${prefix}flange"/>
+      <child link="${prefix}tool0"/>
+      <origin xyz="0 0 0" rpy="0 ${radians(90)} 0"/>
+    </joint>
+
+     <!-- Robotiq 2F-85 gripper -->
+    <xacro:include filename="$(find robotiq_description)/urdf/robotiq_2f_85_macro.urdf.xacro"/>
+
+    <xacro:robotiq_gripper
+      name="kuka_robotiq"
+      prefix="robotiq_"
+      parent="${prefix}tool0"
+      use_fake_hardware="false"
+      sim_gazebo="true"
+      include_ros2_control="true">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:robotiq_gripper>
+
+    <!-- TCP: punkt chwytania pomiędzy palcami Robotiq 2F-85 -->
+    <link name="robotiq_tcp"/>
+
+    <joint name="robotiq_tcp_fixed_joint" type="fixed">
+      <parent link="robotiq_robotiq_85_base_link"/>
+      <child link="robotiq_tcp"/>
+      <origin xyz="0 0 0.112" rpy="0 0 0"/>
+    </joint>
+
+    <gazebo>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(find kuka_kr6_description)/config/controllers.yaml</parameters>
+        <position_proportional_gain>0.05</position_proportional_gain>
+      </plugin>
+    </gazebo>
+
+    <gazebo reference="base_link">
+      <self_collide>false</self_collide>
+    </gazebo>
+    <gazebo reference="link_1">
+      <self_collide>false</self_collide>
+    </gazebo>
+    <gazebo reference="link_2">
+      <self_collide>false</self_collide>
+    </gazebo>
+    <gazebo reference="link_3">
+      <self_collide>false</self_collide>
+    </gazebo>
+    <gazebo reference="link_4">
+      <self_collide>false</self_collide>
+    </gazebo>
+    <gazebo reference="link_5">
+      <self_collide>false</self_collide>
+    </gazebo>
+    <gazebo reference="link_6">
+      <self_collide>false</self_collide>
+    </gazebo>
+    <gazebo reference="robotiq_robotiq_85_base_link">
+      <self_collide>false</self_collide>
+    </gazebo>
+    <gazebo reference="robotiq_robotiq_85_left_knuckle_link">
+      <self_collide>false</self_collide>
+    </gazebo>
+    <gazebo reference="robotiq_robotiq_85_right_knuckle_link">
+      <self_collide>false</self_collide>
+    </gazebo>
+
+
+    <ros2_control name="GazeboSystem" type="system">
+      <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </hardware>
+
+      <joint name="${prefix}joint_a1">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+      <joint name="${prefix}joint_a2">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+      <joint name="${prefix}joint_a3">        
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+      <joint name="${prefix}joint_a4">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+      <joint name="${prefix}joint_a5">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+      <joint name="${prefix}joint_a6">
+        <command_interface name="position"/>      
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+
+    </ros2_control>
+
+  </xacro:macro>
+</robot>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="kuka_kr6r900sixx_robot">
+
+  <xacro:include filename="$(find kuka_kr6_description)/urdf/kr6r900sixx_macro.xacro" />
+
+  <link name="world" />
+
+  <xacro:kuka_kr6r900sixx prefix=""/>
+
+  <joint name="world_joint" type="fixed">
+    <parent link="world" />
+    <child link="base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+
+</robot>
